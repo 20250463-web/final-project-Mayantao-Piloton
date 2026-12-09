@@ -14,27 +14,29 @@ Tips:
 Example:
 US1: As a customer, I want to see today's menu with prices so that I can decide what to order.
 
-US - User Story
--->
-
-### Feature: 
+Feature:
 US1:
 
+AC1.1:Staff can log in using a valid username and password; invalid details show a login error message.
+
+AC1.2: Once logged in, staff can update room rates and availability, and the changes immediately reflect on the user search page.
+
+AC3.3: When staff cancel a booking, the booking status changes to "Cancelled" and the room becomes available again for selected dates.
+
+Feature:
 US2:
 
+AC2.1: The user can create an account by entering their full name, a unique email, and a password.
+
+AC2.2: If the user leaves any field blank or enters an email that is already used, the system shows an error message and stops the registration.
+
+-AC3.3: The user can log in with their registered email and password to open the room search page, while wrong details show an error message.
+
+Feature:
 US3:
 
-### Feature: 
-US1:
+AC3.1: When a user searches with valid check-in and check-out dates, the system displays only available rooms for those dates along with room type, capacity, and nightly rate.
 
-US2:
+AC3.2: If no rooms are available for the selected dates, the system displays a "No rooms available" message.
 
-US3:
-
-### Feature:
-US1:
-
-US2:
-
-US3:
-
+-AC3.3: If a user selects a past date or a check-out date earlier than the check-in date, the system shows an error message and stops the search.
