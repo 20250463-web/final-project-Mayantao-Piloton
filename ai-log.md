@@ -41,7 +41,6 @@ EXAMPLE:
 Minimum of 5 meaningful AI logs.
 -->
 
-# AI Log
 
 ## Entry 1: Nov 18, 2026
 
