@@ -1,0 +1,47 @@
+
+/* ==================== BASE TYPOGRAPHY & SURFACE ==================== */
+body {
+  font-family: 'Inter', sans-serif;
+  background-color: #688196;
+  color: #1f4191;
+}
+
+h1,
+h2,
+h3,
+h4,
+.font-heading {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+}
+
+/* ==================== GLASSMORPHISM HERO CARD ==================== */
+.glass-card {
+  background: rgba(29, 1, 1, 0.94);
+  backdrop-filter: blur(12px);
+}
+
+/* ==================== PAGE TRANSITIONS ==================== */
+.fade-in {
+  animation: fadeIn 0.25s ease-out;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ==================== FORM FOCUS RING OVERRIDES ==================== */
+input:focus,
+select:focus,
+textarea:focus {
+  outline: none;
+  border-color: #047857;
+  box-shadow: 0 0 0 3px rgba(4, 120, 87, 0.14);
+}

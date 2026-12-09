@@ -1,0 +1,676 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>StayBukidnon -Hotel Booking</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- Top Navigation Bar -->
+  <header class="sticky top-0 z-40 bg-white/95 backdrop-blur border-b border-slate-200">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+      <!-- Brand -->
+      <button onclick="handleBrandClick()" class="flex items-center gap-2.5 text-left group">
+        <div class="w-9 h-9 rounded-xl bg-emerald-700 text-white flex items-center justify-center shadow-sm group-hover:bg-emerald-800 transition">
+          <i data-lucide="mountain-snow" class="w-5 h-5"></i>
+        </div>
+        <div>
+          <span class="font-heading font-extrabold text-lg tracking-tight text-slate-900">Stay<span class="text-emerald-700">Bukidnon</span></span>
+          <span id="brand-subtitle" class="hidden sm:block text-[11px] text-slate-500 -mt-1">Direct Highland Stays</span>
+        </div>
+      </button>
+
+      <!-- CUSTOMER-ONLY NAVIGATION (Hidden when Admin is logged in) -->
+      <nav id="customer-nav" class="hidden md:flex items-center gap-1 bg-slate-100 p-1 rounded-xl">
+        <button onclick="navigate('home')" id="nav-home" class="nav-btn px-4 py-1.5 rounded-lg text-sm font-medium transition">
+          Homepage
+        </button>
+        <button onclick="navigate('browse')" id="nav-browse" class="nav-btn px-4 py-1.5 rounded-lg text-sm font-medium transition">
+          Browse Rooms
+        </button>
+        <button onclick="navigate('summary')" id="nav-summary" class="nav-btn px-4 py-1.5 rounded-lg text-sm font-medium transition flex items-center gap-1.5">
+          Booking Summary
+          <span id="cart-badge" class="hidden bg-amber-500 text-white text-[11px] font-bold px-1.5 py-0.2 rounded-full">1</span>
+        </button>
+        <button onclick="navigate('bookings')" id="nav-bookings" class="nav-btn px-4 py-1.5 rounded-lg text-sm font-medium transition flex items-center gap-1.5">
+          My Booking
+        </button>
+      </nav>
+
+      <!-- ADMIN-ONLY NAVIGATION BAR (Visible ONLY when Admin is logged in) -->
+      <div id="admin-nav-bar" class="hidden flex items-center gap-3">
+        <span class="hidden sm:inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-amber-800 bg-amber-100 px-3 py-1.5 rounded-full">
+          <i data-lucide="shield-check" class="w-3.5 h-3.5"></i> Admin Mode Active
+        </span>
+        <button onclick="logoutAdmin()" class="inline-flex items-center gap-1.5 text-xs font-semibold px-3.5 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-white transition">
+          <i data-lucide="log-out" class="w-3.5 h-3.5"></i> Log Out Admin
+        </button>
+      </div>
+
+      <!-- Mobile Menu Button (Customer Only) -->
+      <button id="mobile-menu-btn" onclick="toggleMobileMenu()" class="md:hidden p-2 rounded-lg text-slate-600 hover:bg-slate-100">
+        <i data-lucide="menu" class="w-5 h-5"></i>
+      </button>
+    </div>
+
+    <!-- Mobile Navigation Drawer (Customer Only) -->
+    <div id="mobile-menu" class="hidden md:hidden border-t border-slate-200 bg-white px-4 py-3 space-y-1">
+      <button onclick="navigate('home'); toggleMobileMenu()" class="block w-full text-left px-3 py-2 rounded-lg text-sm font-medium text-slate-700 hover:bg-slate-100">Homepage</button>
+      <button onclick="navigate('browse'); toggleMobileMenu()" class="block w-full text-left px-3 py-2 rounded-lg text-sm font-medium text-slate-700 hover:bg-slate-100">Browse Rooms</button>
+      <button onclick="navigate('summary'); toggleMobileMenu()" class="block w-full text-left px-3 py-2 rounded-lg text-sm font-medium text-slate-700 hover:bg-slate-100">Booking Summary</button>
+      <button onclick="navigate('bookings'); toggleMobileMenu()" class="block w-full text-left px-3 py-2 rounded-lg text-sm font-medium text-slate-700 hover:bg-slate-100">My Booking</button>
+    </div>
+  </header>
+
+  <!-- Main Content Container -->
+  <main class="flex-1">
+
+    <!-- ==================== CUSTOMER PAGE 1: HOMEPAGE ==================== -->
+    <section id="page-home" class="fade-in">
+      <div class="relative bg-slate-900 overflow-hidden">
+        <img src="https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=1800&q=80" alt="Bukidnon Pine Highlands" class="absolute inset-0 w-full h-full object-cover opacity-45">
+        <div class="absolute inset-0 bg-gradient-to-t from-slate-950/90 via-slate-900/50 to-slate-900/30"></div>
+
+        <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-14 pb-20 sm:pt-20 sm:pb-28">
+          <div class="max-w-2xl">
+            <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-500/20 border border-emerald-400/30 text-emerald-200 text-xs font-semibold mb-4">
+              <i data-lucide="check-circle-2" class="w-3.5 h-3.5"></i> Real-Time Local Lodge Inventory
+            </span>
+            <h1 class="font-heading text-3xl sm:text-5xl font-extrabold text-white tracking-tight leading-tight">
+              Instant Bukidnon Stays, Without the Messenger Wait.
+            </h1>
+            <p class="mt-4 text-slate-200 text-base sm:text-lg leading-relaxed">
+              Check live room openings across Manolo Fortich, Dahilayan, Impasug-ong, and Malaybalay. Transparent nightly rates and private instant booking.
+            </p>
+          </div>
+
+          <!-- Quick Search Bar -->
+          <div class="mt-8 glass-card rounded-2xl p-4 sm:p-5 shadow-2xl border border-white/40 max-w-5xl">
+            <form onsubmit="handleHeroSearch(event)" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3 items-end">
+              <div>
+                <label class="block text-xs font-semibold text-slate-600 uppercase tracking-wider mb-1">Destination</label>
+                <select id="hero-location" class="w-full rounded-xl border border-slate-300 bg-white px-3 py-2.5 text-sm font-medium text-slate-800">
+                  <option value="All">All Bukidnon Spots</option>
+                  <option value="Manolo Fortich">Manolo Fortich (Tankulan)</option>
+                  <option value="Dahilayan">Dahilayan Pine Ridge</option>
+                  <option value="Impasug-ong">Impasug-ong Ranchlands</option>
+                  <option value="Malaybalay">Malaybalay City</option>
+                </select>
+              </div>
+
+              <div>
+                <label class="block text-xs font-semibold text-slate-600 uppercase tracking-wider mb-1">Check-in</label>
+                <input type="date" id="hero-checkin" class="w-full rounded-xl border border-slate-300 bg-white px-3 py-2.5 text-sm font-medium text-slate-800">
+              </div>
+
+              <div>
+                <label class="block text-xs font-semibold text-slate-600 uppercase tracking-wider mb-1">Check-out</label>
+                <input type="date" id="hero-checkout" class="w-full rounded-xl border border-slate-300 bg-white px-3 py-2.5 text-sm font-medium text-slate-800">
+              </div>
+
+              <div>
+                <label class="block text-xs font-semibold text-slate-600 uppercase tracking-wider mb-1">Guests</label>
+                <select id="hero-guests" class="w-full rounded-xl border border-slate-300 bg-white px-3 py-2.5 text-sm font-medium text-slate-800">
+                  <option value="1">1–2 Guests</option>
+                  <option value="3">3–4 Guests</option>
+                  <option value="5">5+ Group / Family</option>
+                </select>
+              </div>
+
+              <button type="submit" class="w-full bg-emerald-700 hover:bg-emerald-800 text-white font-semibold py-2.5 px-4 rounded-xl shadow-md transition flex items-center justify-center gap-2 text-sm h-[42px]">
+                <i data-lucide="search" class="w-4 h-4"></i>
+                Search Rooms
+              </button>
+            </form>
+          </div>
+        </div>
+      </div>
+
+      <!-- Value Propositions -->
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+          <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm flex items-start gap-4">
+            <div class="w-11 h-11 rounded-xl bg-emerald-50 text-emerald-700 flex items-center justify-center shrink-0">
+              <i data-lucide="zap" class="w-5 h-5"></i>
+            </div>
+            <div>
+              <h3 class="font-heading font-bold text-slate-900 text-base">Zero "PM for Price" Delays</h3>
+              <p class="text-sm text-slate-600 mt-1">See exact nightly rates and real-time room status updated directly by front-desk staff.</p>
+            </div>
+          </div>
+
+          <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm flex items-start gap-4">
+            <div class="w-11 h-11 rounded-xl bg-amber-50 text-amber-600 flex items-center justify-center shrink-0">
+              <i data-lucide="lock" class="w-5 h-5"></i>
+            </div>
+            <div>
+              <h3 class="font-heading font-bold text-slate-900 text-base">Private Booker Access</h3>
+              <p class="text-sm text-slate-600 mt-1">Only you can view, modify, or cancel your reservation using your Reference Code and 4-digit PIN.</p>
+            </div>
+          </div>
+
+          <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm flex items-start gap-4">
+            <div class="w-11 h-11 rounded-xl bg-sky-50 text-sky-700 flex items-center justify-center shrink-0">
+              <i data-lucide="map-pin" class="w-5 h-5"></i>
+            </div>
+            <div>
+              <h3 class="font-heading font-bold text-slate-900 text-base">Curated Local Lodges</h3>
+              <p class="text-sm text-slate-600 mt-1">From Tankulan transient suites to foggy pine cabins near Dahilayan Adventure Park.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Featured Local Stays -->
+        <div class="mt-14">
+          <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2 mb-6">
+            <div>
+              <span class="text-xs font-bold uppercase tracking-wider text-emerald-700">Handpicked Stays</span>
+              <h2 class="font-heading text-2xl font-bold text-slate-900 mt-0.5">Featured Bukidnon Lodges & Cabins</h2>
+            </div>
+            <button onclick="navigate('browse')" class="inline-flex items-center gap-1.5 text-sm font-semibold text-emerald-700 hover:text-emerald-800">
+              View all rooms <i data-lucide="arrow-right" class="w-4 h-4"></i>
+            </button>
+          </div>
+
+          <div id="featured-rooms-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+            <!-- Populated by JS -->
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== CUSTOMER PAGE 2: BROWSE ROOMS ==================== -->
+    <section id="page-browse" class="hidden fade-in max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+      <div class="pb-6 border-b border-slate-200">
+        <h1 class="font-heading text-2xl sm:text-3xl font-bold text-slate-900">Available Rooms & Lodges</h1>
+        <p class="text-sm text-slate-600 mt-1">Select an open room to proceed with your private reservation.</p>
+      </div>
+
+      <!-- Filter Controls -->
+      <div class="mt-6 bg-white p-4 rounded-2xl border border-slate-200 shadow-sm mb-6 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3 items-center">
+        <div>
+          <label class="block text-[11px] font-bold uppercase text-slate-500 mb-1">Location</label>
+          <select id="filter-location" onchange="renderBrowseRooms()" class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm text-slate-800">
+            <option value="All">All Locations</option>
+            <option value="Manolo Fortich">Manolo Fortich</option>
+            <option value="Dahilayan">Dahilayan</option>
+            <option value="Impasug-ong">Impasug-ong</option>
+            <option value="Malaybalay">Malaybalay</option>
+          </select>
+        </div>
+
+        <div>
+          <label class="block text-[11px] font-bold uppercase text-slate-500 mb-1">Max Nightly Rate</label>
+          <select id="filter-price" onchange="renderBrowseRooms()" class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm text-slate-800">
+            <option value="99999">Any Price</option>
+            <option value="1800">Up to ₱1,800 / night</option>
+            <option value="3000">Up to ₱3,000 / night</option>
+            <option value="5000">Up to ₱5,000 / night</option>
+          </select>
+        </div>
+
+        <div>
+          <label class="block text-[11px] font-bold uppercase text-slate-500 mb-1">Min Guests</label>
+          <select id="filter-guests" onchange="renderBrowseRooms()" class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm text-slate-800">
+            <option value="1">Any Capacity</option>
+            <option value="2">2+ Guests</option>
+            <option value="4">4+ Guests</option>
+            <option value="6">6+ Guests</option>
+          </select>
+        </div>
+
+        <div class="flex items-center gap-2 pt-4 sm:pt-5">
+          <input type="checkbox" id="filter-available-only" onchange="renderBrowseRooms()" class="w-4 h-4 rounded text-emerald-700 focus:ring-emerald-600">
+          <label for="filter-available-only" class="text-sm font-medium text-slate-700 cursor-pointer">Available rooms only</label>
+        </div>
+
+        <div class="pt-2 sm:pt-5 text-right">
+          <button onclick="resetFilters()" class="text-xs font-semibold text-slate-500 hover:text-emerald-700 underline">Reset Filters</button>
+        </div>
+      </div>
+
+      <!-- Results Count -->
+      <div class="flex items-center justify-between mb-4">
+        <p id="browse-results-label" class="text-sm font-medium text-slate-600">Showing rooms</p>
+        <span class="text-xs text-slate-500">Rates include local taxes</span>
+      </div>
+
+      <!-- Rooms Grid -->
+      <div id="browse-rooms-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <!-- Populated by JS -->
+      </div>
+    </section>
+
+    <!-- ==================== CUSTOMER PAGE 3: BOOKING SUMMARY ==================== -->
+    <section id="page-summary" class="hidden fade-in max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+      <div class="mb-6">
+        <button onclick="navigate('browse')" class="inline-flex items-center gap-1.5 text-sm font-medium text-slate-600 hover:text-emerald-700 mb-2">
+          <i data-lucide="arrow-left" class="w-4 h-4"></i> Back to Browse Rooms
+        </button>
+        <h1 class="font-heading text-2xl sm:text-3xl font-bold text-slate-900">Booking Summary</h1>
+        <p class="text-sm text-slate-600">Complete your details and set a private 4-digit PIN to access or modify your booking later.</p>
+      </div>
+
+      <!-- Empty Cart State -->
+      <div id="summary-empty-state" class="hidden bg-white rounded-2xl border border-slate-200 p-12 text-center shadow-sm">
+        <div class="w-14 h-14 rounded-2xl bg-slate-100 text-slate-400 flex items-center justify-center mx-auto mb-4">
+          <i data-lucide="calendar-plus" class="w-7 h-7"></i>
+        </div>
+        <h2 class="font-heading font-bold text-xl text-slate-900">No room selected yet</h2>
+        <p class="text-sm text-slate-500 max-w-md mx-auto mt-1">Browse available rooms in Manolo Fortich, Dahilayan, or Malaybalay and click "Book Now" to start your reservation.</p>
+        <button onclick="navigate('browse')" class="mt-6 bg-emerald-700 hover:bg-emerald-800 text-white font-semibold px-6 py-2.5 rounded-xl text-sm transition">
+          Explore Available Rooms
+        </button>
+      </div>
+
+      <!-- Active Checkout Grid -->
+      <div id="summary-checkout-grid" class="grid grid-cols-1 lg:grid-cols-5 gap-8">
+        <div class="lg:col-span-3 space-y-6">
+          <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm">
+            <h2 class="font-heading font-bold text-lg text-slate-900 mb-4 flex items-center gap-2">
+              <i data-lucide="calendar" class="w-5 h-5 text-emerald-700"></i> Stay Dates & Guests
+            </h2>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+              <div>
+                <label class="block text-xs font-semibold text-slate-600 mb-1">Check-in Date</label>
+                <input type="date" id="summary-checkin" onchange="recalculateSummary()" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm font-medium">
+              </div>
+              <div>
+                <label class="block text-xs font-semibold text-slate-600 mb-1">Check-out Date</label>
+                <input type="date" id="summary-checkout" onchange="recalculateSummary()" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm font-medium">
+              </div>
+              <div>
+                <label class="block text-xs font-semibold text-slate-600 mb-1">Guests</label>
+                <input type="number" id="summary-guests" min="1" max="12" value="2" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm font-medium">
+              </div>
+            </div>
+            <p id="date-warning" class="hidden text-xs text-rose-600 font-medium mt-2">Check-out must be after check-in. Defaulted to 1 night.</p>
+          </div>
+
+          <form id="booking-confirm-form" onsubmit="confirmBooking(event)" class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm space-y-4">
+            <h2 class="font-heading font-bold text-lg text-slate-900 flex items-center gap-2">
+              <i data-lucide="user-check" class="w-5 h-5 text-emerald-700"></i> Primary Guest Details
+            </h2>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label class="block text-xs font-semibold text-slate-700 mb-1">Full Name *</label>
+                <input type="text" id="guest-name" required placeholder="Juan Dela Cruz" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm">
+              </div>
+              <div>
+                <label class="block text-xs font-semibold text-slate-700 mb-1">Mobile Number (PH) *</label>
+                <input type="tel" id="guest-phone" required placeholder="0917 123 4567" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm">
+              </div>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label class="block text-xs font-semibold text-slate-700 mb-1">Email Address *</label>
+                <input type="email" id="guest-email" required placeholder="juan@example.com" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm">
+              </div>
+              <div>
+                <label class="block text-xs font-semibold text-emerald-800 mb-1">Create 4-Digit Booker PIN *</label>
+                <input type="password" id="guest-pin" required maxlength="4" pattern="[0-9]{4}" inputmode="numeric" placeholder="e.g. 1234" class="w-full rounded-xl border border-emerald-400 bg-emerald-50/40 px-3.5 py-2.5 text-sm font-mono tracking-widest">
+                <span class="text-[11px] text-slate-500">Needed to view, modify, or cancel your booking.</span>
+              </div>
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-slate-700 mb-1">Arrival Note / Special Request (Optional)</label>
+              <textarea id="guest-notes" rows="2" placeholder="e.g., Arriving around 3:00 PM via Cagayan de Oro highway" class="w-full rounded-xl border border-slate-300 px-3.5 py-2 text-sm"></textarea>
+            </div>
+
+            <div class="pt-2">
+              <button type="submit" class="w-full bg-emerald-700 hover:bg-emerald-800 text-white font-bold py-3.5 px-6 rounded-xl shadow-md transition flex items-center justify-center gap-2 text-base">
+                <i data-lucide="check-circle" class="w-5 h-5"></i>
+                Confirm Instant Reservation
+              </button>
+              <p class="text-[11px] text-slate-500 text-center mt-2">Pay at property upon check-in or via GCash transfer. Free cancellation up to 24 hrs prior.</p>
+            </div>
+          </form>
+        </div>
+
+        <div class="lg:col-span-2">
+          <div id="summary-room-card" class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden sticky top-24">
+            <!-- Populated by JS -->
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== CUSTOMER PAGE 4: PRIVATE BOOKER PORTAL ==================== -->
+    <section id="page-bookings" class="hidden fade-in max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+      <div class="mb-6">
+        <span class="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-emerald-700">
+          <i data-lucide="key-round" class="w-3.5 h-3.5"></i> Private Booker Access
+        </span>
+        <h1 class="font-heading text-2xl sm:text-3xl font-bold text-slate-900 mt-0.5">My Reservation</h1>
+        <p class="text-sm text-slate-600">Only you can view, modify, or cancel your booking details. Enter your Reference Code and 4-digit PIN below.</p>
+      </div>
+
+      <!-- Booker Lookup Card -->
+      <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm mb-6">
+        <form onsubmit="handleBookerLookup(event)" class="grid grid-cols-1 sm:grid-cols-3 gap-4 items-end">
+          <div>
+            <label class="block text-xs font-semibold text-slate-700 mb-1">Booking Reference Code</label>
+            <input type="text" id="booker-ref-input" required placeholder="e.g. SB-4108" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm font-mono uppercase">
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-700 mb-1">Your 4-Digit PIN</label>
+            <input type="password" id="booker-pin-input" required maxlength="4" pattern="[0-9]{4}" inputmode="numeric" placeholder="••••" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm font-mono tracking-widest">
+          </div>
+          <button type="submit" class="w-full bg-emerald-700 hover:bg-emerald-800 text-white font-semibold py-2.5 px-4 rounded-xl text-sm transition h-[42px] flex items-center justify-center gap-2">
+            <i data-lucide="unlock" class="w-4 h-4"></i> View My Booking
+          </button>
+        </form>
+        <p class="text-[11px] text-slate-400 mt-3">Demo Booker Account: Ref <strong class="text-slate-600">SB-4108</strong> • PIN <strong class="text-slate-600">1234</strong></p>
+      </div>
+
+      <!-- Unlocked Private Booking Result -->
+      <div id="booker-result-container">
+        <!-- Populated by JS -->
+      </div>
+    </section>
+
+    <!-- ==================== ADMIN-ONLY PAGE (DEDICATED ADMIN VIEW) ==================== -->
+    <section id="page-admin" class="hidden fade-in max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+      <!-- Dedicated Admin Login Gate -->
+      <div id="admin-locked-view" class="bg-white rounded-3xl border border-slate-200 p-8 sm:p-10 max-w-md mx-auto my-8 shadow-lg">
+        <div class="w-12 h-12 rounded-2xl bg-slate-900 text-white flex items-center justify-center mb-4">
+          <i data-lucide="shield" class="w-6 h-6"></i>
+        </div>
+        <h2 class="font-heading font-extrabold text-2xl text-slate-900">Admin Portal Login</h2>
+        <p class="text-xs text-slate-500 mt-1">Restricted area. Only hotel administrators can view all guest bookings and manage room inventory.</p>
+
+        <form onsubmit="submitAdminLogin(event)" class="mt-6 space-y-4">
+          <div>
+            <label class="block text-xs font-semibold text-slate-700 mb-1">Admin Password</label>
+            <input type="password" id="admin-password-input" required placeholder="Enter admin password" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm">
+            <p id="admin-login-error" class="hidden text-xs text-rose-600 font-medium mt-1.5">Incorrect password. Try again.</p>
+          </div>
+          <button type="submit" class="w-full bg-slate-900 hover:bg-slate-800 text-white font-semibold py-2.5 rounded-xl text-sm transition">
+            Access Admin Console
+          </button>
+        </form>
+
+        <div class="mt-5 pt-4 border-t border-slate-100 flex items-center justify-between text-[11px] text-slate-400">
+          <span>Demo Password: <strong class="text-slate-600">admin123</strong></span>
+          <button onclick="exitAdminGateToCustomer()" class="text-emerald-700 font-semibold hover:underline">← Return to Guest Site</button>
+        </div>
+      </div>
+
+      <!-- Authenticated Admin Workspace -->
+      <div id="admin-unlocked-view" class="hidden space-y-8">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-6 border-b border-slate-200">
+          <div>
+            <span class="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-amber-700 bg-amber-50 px-2.5 py-0.5 rounded-full border border-amber-200">
+              <i data-lucide="shield-check" class="w-3.5 h-3.5"></i> Authenticated Admin Session
+            </span>
+            <h1 class="font-heading text-2xl sm:text-3xl font-bold text-slate-900 mt-1">Hotel Admin Master Console</h1>
+            <p class="text-sm text-slate-600">Full visibility of all guest reservations, contact details, and room inventory controls.</p>
+          </div>
+          <div class="flex items-center gap-2">
+            <button onclick="resetDemoData()" class="px-3.5 py-2 rounded-xl border border-slate-200 text-slate-600 hover:bg-slate-100 text-xs font-semibold transition">
+              Reset Demo Data
+            </button>
+            <button onclick="logoutAdmin()" class="px-4 py-2 rounded-xl border border-rose-200 text-rose-700 hover:bg-rose-50 text-xs font-semibold transition flex items-center gap-1.5">
+              <i data-lucide="log-out" class="w-4 h-4"></i> Log Out Admin
+            </button>
+          </div>
+        </div>
+
+        <!-- Quick Metrics -->
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+          <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm">
+            <span class="text-xs font-bold uppercase text-slate-400">Open Rooms Today</span>
+            <div class="mt-1 flex items-baseline justify-between">
+              <span id="owner-stat-open" class="font-heading text-3xl font-extrabold text-emerald-700">0 / 0</span>
+              <span class="text-xs font-medium text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded-full">Live Sync</span>
+            </div>
+          </div>
+          <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm">
+            <span class="text-xs font-bold uppercase text-slate-400">Total Booked Guests</span>
+            <div class="mt-1 flex items-baseline justify-between">
+              <span id="owner-stat-bookings" class="font-heading text-3xl font-extrabold text-slate-900">0</span>
+              <span class="text-xs text-slate-500">Confirmed stays</span>
+            </div>
+          </div>
+          <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm">
+            <span class="text-xs font-bold uppercase text-slate-400">Projected Revenue</span>
+            <div class="mt-1 flex items-baseline justify-between">
+              <span id="owner-stat-revenue" class="font-heading text-3xl font-extrabold text-amber-600">₱0</span>
+              <span class="text-xs text-slate-500">From active bookings</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Master Guest Bookings Table (Admin Only) -->
+        <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+          <div class="p-5 border-b border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+            <div>
+              <h2 class="font-heading font-bold text-lg text-slate-900">Master List of Guest Reservations (Admin Only)</h2>
+              <p class="text-xs text-slate-500">Confidential list of who booked each room, contact info, and arrival notes.</p>
+            </div>
+            <input type="text" id="admin-search-bookings" onkeyup="renderOwnerDashboard()" placeholder="Filter guest or ref..." class="rounded-lg border border-slate-300 px-3 py-1.5 text-xs w-full sm:w-56">
+          </div>
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse">
+              <thead>
+                <tr class="bg-slate-50 border-b border-slate-200 text-[11px] font-bold uppercase text-slate-500">
+                  <th class="py-3 px-4">Ref / PIN</th>
+                  <th class="py-3 px-4">Booker Name & Contact</th>
+                  <th class="py-3 px-4">Booked Room</th>
+                  <th class="py-3 px-4">Stay Dates & Pax</th>
+                  <th class="py-3 px-4">Notes</th>
+                  <th class="py-3 px-4">Total</th>
+                  <th class="py-3 px-4 text-right">Action</th>
+                </tr>
+              </thead>
+              <tbody id="owner-bookings-tbody" class="divide-y divide-slate-100 text-sm">
+                <!-- Populated by JS -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Room Inventory & Add New Room -->
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+          <div class="lg:col-span-2 bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+            <div class="p-5 border-b border-slate-200">
+              <h2 class="font-heading font-bold text-lg text-slate-900">Room Inventory & One-Tap Status</h2>
+              <p class="text-xs text-slate-500">Toggle status to immediately update room availability for guests.</p>
+            </div>
+            <div class="overflow-x-auto">
+              <table class="w-full text-left border-collapse">
+                <thead>
+                  <tr class="bg-slate-50 border-b border-slate-200 text-[11px] font-bold uppercase text-slate-500">
+                    <th class="py-3 px-4">Room / Lodge</th>
+                    <th class="py-3 px-4">Location</th>
+                    <th class="py-3 px-4">Rate</th>
+                    <th class="py-3 px-4">Status</th>
+                    <th class="py-3 px-4 text-right">Quick Toggle</th>
+                  </tr>
+                </thead>
+                <tbody id="owner-inventory-tbody" class="divide-y divide-slate-100 text-sm">
+                  <!-- Populated by JS -->
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm self-start">
+            <h2 class="font-heading font-bold text-lg text-slate-900">Add New Room Listing</h2>
+            <p class="text-xs text-slate-500 mb-4">Publish a new room directly to the live guest catalog.</p>
+
+            <form onsubmit="handleAddRoom(event)" class="space-y-3">
+              <div>
+                <label class="block text-xs font-semibold text-slate-700 mb-1">Room & Lodge Name</label>
+                <input type="text" id="new-room-name" required placeholder="e.g. Pine View Loft — Dahilayan" class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm">
+              </div>
+              <div class="grid grid-cols-2 gap-2">
+                <div>
+                  <label class="block text-xs font-semibold text-slate-700 mb-1">Town / Area</label>
+                  <select id="new-room-location" class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm">
+                    <option value="Manolo Fortich">Manolo Fortich</option>
+                    <option value="Dahilayan">Dahilayan</option>
+                    <option value="Impasug-ong">Impasug-ong</option>
+                    <option value="Malaybalay">Malaybalay</option>
+                  </select>
+                </div>
+                <div>
+                  <label class="block text-xs font-semibold text-slate-700 mb-1">Rate / Night (₱)</label>
+                  <input type="number" id="new-room-price" required min="500" step="50" placeholder="2200" class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm">
+                </div>
+              </div>
+              <div class="grid grid-cols-2 gap-2">
+                <div>
+                  <label class="block text-xs font-semibold text-slate-700 mb-1">Max Guests</label>
+                  <input type="number" id="new-room-guests" required min="1" max="12" value="2" class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm">
+                </div>
+                <div>
+                  <label class="block text-xs font-semibold text-slate-700 mb-1">Initial Status</label>
+                  <select id="new-room-status" class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm">
+                    <option value="true">Available</option>
+                    <option value="false">Booked</option>
+                  </select>
+                </div>
+              </div>
+              <div>
+                <label class="block text-xs font-semibold text-slate-700 mb-1">Key Amenities (comma-separated)</label>
+                <input type="text" id="new-room-amenities" placeholder="Wi-Fi, Hot Shower, Free Parking" class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm">
+              </div>
+              <button type="submit" class="w-full bg-emerald-700 hover:bg-emerald-800 text-white font-semibold py-2.5 rounded-xl text-sm transition shadow-sm">
+                + Publish Room
+              </button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Modify Reservation Modal (For Booker) -->
+  <div id="modify-booking-modal" class="hidden fixed inset-0 z-50 bg-slate-950/60 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-md w-full p-6 sm:p-7 shadow-2xl fade-in">
+      <div class="flex items-center justify-between mb-3">
+        <div>
+          <span id="modify-ref-label" class="text-xs font-mono font-bold text-emerald-700 uppercase">SB-0000</span>
+          <h2 class="font-heading text-xl font-extrabold text-slate-900">Modify Reservation</h2>
+        </div>
+        <button onclick="closeModifyModal()" class="p-1.5 rounded-lg text-slate-400 hover:bg-slate-100">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+      <p id="modify-room-title" class="text-xs text-slate-500 mb-4"></p>
+
+      <form onsubmit="saveModifiedBooking(event)" class="space-y-4">
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-semibold text-slate-700 mb-1">New Check-in</label>
+            <input type="date" id="modify-checkin" required onchange="previewModifyTotal()" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm">
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-700 mb-1">New Check-out</label>
+            <input type="date" id="modify-checkout" required onchange="previewModifyTotal()" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm">
+          </div>
+        </div>
+
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-semibold text-slate-700 mb-1">Guests</label>
+            <input type="number" id="modify-guests" required min="1" max="12" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm">
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-700 mb-1">Contact Phone</label>
+            <input type="tel" id="modify-phone" required class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm">
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-xs font-semibold text-slate-700 mb-1">Arrival Note / Request</label>
+          <textarea id="modify-notes" rows="2" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm"></textarea>
+        </div>
+
+        <div class="bg-slate-50 rounded-xl p-3.5 border border-slate-200 flex items-center justify-between">
+          <div>
+            <span class="block text-[11px] font-bold uppercase text-slate-400">Updated Total</span>
+            <span id="modify-nights-label" class="text-xs text-slate-600">1 night + ₱200 eco fee</span>
+          </div>
+          <span id="modify-total-preview" class="font-heading text-xl font-extrabold text-emerald-800">₱0</span>
+        </div>
+
+        <div class="flex gap-2.5 pt-1">
+          <button type="button" onclick="closeModifyModal()" class="flex-1 bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold py-2.5 rounded-xl text-sm transition">
+            Cancel
+          </button>
+          <button type="submit" class="flex-1 bg-emerald-700 hover:bg-emerald-800 text-white font-semibold py-2.5 rounded-xl text-sm transition shadow-sm">
+            Save Changes
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Instant Confirmation Modal (For Booker) -->
+  <div id="confirmation-modal" class="hidden fixed inset-0 z-50 bg-slate-950/60 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-md w-full p-6 sm:p-8 shadow-2xl text-center fade-in">
+      <div class="w-16 h-16 rounded-full bg-emerald-100 text-emerald-700 flex items-center justify-center mx-auto mb-4">
+        <i data-lucide="check" class="w-8 h-8 stroke-[2.5]"></i>
+      </div>
+      <span class="text-xs font-bold uppercase tracking-wider text-emerald-700">Private Reservation Confirmed</span>
+      <h2 class="font-heading text-2xl font-extrabold text-slate-900 mt-1">You're Booked!</h2>
+      <p class="text-sm text-slate-600 mt-2">Save your Reference Code and 4-digit PIN. Only you and the hotel admin can view this booking:</p>
+
+      <div class="my-5 bg-slate-50 border-2 border-dashed border-emerald-600/40 rounded-2xl p-4 space-y-1">
+        <span class="block text-[11px] uppercase font-bold text-slate-400">Booking Reference & PIN</span>
+        <div class="font-heading text-2xl font-extrabold tracking-widest text-emerald-800">
+          <span id="modal-ref-code">SB-0000</span> • PIN: <span id="modal-pin-code">0000</span>
+        </div>
+        <p id="modal-room-summary" class="text-xs text-slate-600 pt-1 font-medium"></p>
+      </div>
+
+      <div class="flex flex-col sm:flex-row gap-2.5">
+        <button onclick="closeModalAndViewBookings()" class="flex-1 bg-emerald-700 hover:bg-emerald-800 text-white font-semibold py-2.5 px-4 rounded-xl text-sm transition">
+          Open My Booking
+        </button>
+        <button onclick="closeModal()" class="flex-1 bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold py-2.5 px-4 rounded-xl text-sm transition">
+          Done
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="hidden fixed bottom-5 right-5 z-50 bg-slate-900 text-white text-sm font-medium px-4 py-3 rounded-xl shadow-lg flex items-center gap-2.5">
+    <i data-lucide="info" class="w-4 h-4 text-emerald-400"></i>
+    <span id="toast-message">Updated</span>
+  </div>
+
+  <!-- Footer -->
+  <footer class="bg-white border-t border-slate-200 mt-16">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-500">
+      <div class="flex items-center gap-2">
+        <span class="font-heading font-bold text-slate-800 text-sm">StayBukidnon</span>
+        <span>• Direct Highland Room Inventory</span>
+      </div>
+      <div class="flex items-center gap-4">
+        <span>Serving Manolo Fortich, Dahilayan, Impasug-ong & Malaybalay</span>
+        <button onclick="openAdminPortal()" class="text-slate-400 hover:text-slate-700 underline">Staff Portal</button>
+      </div>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>App Name</title>
+</head>
+<body>
+    
+</body>
+</html>
