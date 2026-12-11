@@ -12,7 +12,7 @@ Small hotel and transient house owners track reservations manually in logbooks, 
 
 ## Solution
   A lightweight web app that shows real-time room availability, transparent nightly rates, 
-and instant booking confirmation in one place—while giving hotel owners a simple dashboard to update room status with one tap.
+and instant booking confirmation in one place, while giving hotel owners a simple dashboard to update room status with one tap.
 
 
 ## Main Feature
