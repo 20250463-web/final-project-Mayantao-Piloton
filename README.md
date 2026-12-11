@@ -1,4 +1,4 @@
-# [HOTEL BOOKING APP]
+# HOTEL BOOKING APP StayinBukidnon
 Instant room availability and direct reservations for local lodges and hotels, without back-and-forth messaging.
 
 ## Problem
